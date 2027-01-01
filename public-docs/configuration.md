@@ -96,6 +96,18 @@ Paseo releases resumable idle agent runtimes after one hour when its baseline sa
 
 Changes apply live in Settings and on `paseo reload`. Active work, subagents, pending finish notifications, and running ACP terminals prevent cleanup.
 
+### Queued prompts
+
+By default, the daemon can send compatible queued prompts together when an agent finishes a turn.
+To give each queued human prompt its own turn on this host, set:
+
+```sh
+paseo daemon config set agents.separateQueuedHumanPrompts true
+```
+
+Restart the daemon to apply this setting. Agent messages can still batch with one another in queue
+order. **Send now** still releases the selected prompt and earlier compatible entries together.
+
 ### Worktrees
 
 Paseo creates managed worktrees under `$PASEO_HOME/worktrees` by default. Set `worktrees.root` to place new worktrees elsewhere (relative paths resolve against `PASEO_HOME`, and changes require a daemon restart):

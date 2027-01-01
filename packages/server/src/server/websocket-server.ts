@@ -391,6 +391,7 @@ interface WebSocketServerConfig {
   projectConfigStore: ProjectConfigStore;
   /** Holds the creation and message receipts. Close it only after `closeReceiptStores`. */
   database: DaemonDatabase;
+  separateQueuedHumanPrompts?: boolean;
 }
 
 interface InflightRequestTracker {
@@ -1170,6 +1171,7 @@ export class VoiceAssistantWebSocketServer {
     this.agentStorage = agentStorage;
     this.agentMessages = createAgentMessageDelivery({
       store: resolveAgentMessageQueueStore(agentMessageQueueStore),
+      separateQueuedHumanPrompts: wsConfig.separateQueuedHumanPrompts,
       paseoHome,
       recipientStatus: async (agentId) => {
         const record = await agentStorage.get(agentId);

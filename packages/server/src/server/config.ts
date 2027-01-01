@@ -753,6 +753,7 @@ export function resolveConfigFromPersisted(
     voiceLlmProviderExplicit: voiceLlm.providerExplicit,
     voiceLlmModel: voiceLlm.model,
     agentProviderSettings: extractAgentProviderSettings(settings.providerOverrides),
+    separateQueuedHumanPrompts: persisted.agents?.separateQueuedHumanPrompts ?? false,
     log: resolveLogConfigFromEnv(env, persisted),
     configReload: {
       env: { ...env },
