@@ -94,6 +94,16 @@ paseo daemon restart
 
 在设置界面或运行 `paseo reload` 后该更改会实时生效。进行中的工作、子 Agent、待发送的完成通知以及运行中的 ACP 终端都会阻止清理。
 
+### 排队的提示词 {#queued-prompts}
+
+默认情况下，Agent 完成一个回合后，daemon 可以把兼容的排队提示词一起发送。如果要让此主机上每条由用户排队的提示词单独占用一个回合，请设置：
+
+```sh
+paseo daemon config set agents.separateQueuedHumanPrompts true
+```
+
+重启 daemon 后该设置生效。Agent 消息仍可按排队顺序合并发送。**立即发送排队消息** 仍会把所选提示词连同它之前的兼容消息一起发送。
+
 ### worktree {#worktrees}
 
 Paseo 默认在 `$PASEO_HOME/worktrees` 下创建托管 worktree。设置 `worktrees.root` 可将新 worktree 放到其他位置（相对路径基于 `PASEO_HOME` 解析，修改后需要重启 daemon）：

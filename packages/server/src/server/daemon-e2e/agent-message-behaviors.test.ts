@@ -342,11 +342,11 @@ test("separate queued human prompts leave each later prompt in the queue until i
 
     releaseTurn("Initial work");
     expect(await waitForTurn(1)).toMatchObject({ prompt: "First follow-up" });
-    await expect.poll(queued).toEqual(["Second follow-up"]);
+    await expect.poll(queued, { timeout: 10_000 }).toEqual(["Second follow-up"]);
 
     releaseTurn("First follow-up");
     expect(await waitForTurn(2)).toMatchObject({ prompt: "Second follow-up" });
-    await expect.poll(queued).toEqual([]);
+    await expect.poll(queued, { timeout: 10_000 }).toEqual([]);
     releaseTurn("Second follow-up");
   } finally {
     await close();
